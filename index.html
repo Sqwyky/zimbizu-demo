@@ -59,7 +59,7 @@ button{cursor:pointer}
 .hero-in{position:relative;height:100%;pointer-events:none}
 .hero-text{position:absolute;left:0;top:clamp(34px,4.4vw,70px);width:min(480px,40vw)}
 .hero h1{font-size:clamp(50px,5.9vw,88px);font-weight:900;letter-spacing:-.025em;white-space:nowrap}
-.hero-text p{margin-top:12px;font-size:21px;line-height:1.35;color:var(--navy);max-width:24em}
+.hero-text p{margin-top:12px;font-size:21px;line-height:1.35;color:var(--navy);max-width:min(24em,33vw)}
 .answer{pointer-events:auto;position:absolute;left:0;bottom:clamp(24px,3.4vw,56px);width:min(480px,40vw);background:#fff;border-radius:16px;padding:20px 22px 22px}
 .places{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .places button{border:2px solid var(--line);background:#fff;border-radius:99px;min-height:44px;padding:4px 15px;font-weight:700;color:var(--navy);font-size:18px}
@@ -268,15 +268,18 @@ footer a{color:#fff}
   .nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:84px;background:#fff;padding:8px 20px 20px;border-bottom:1px solid var(--line)}
   .nav.open a{padding:13px 0;font-size:22px;border-bottom:1px solid var(--line)}
 }
-@media(max-width:900px){
+@media(max-width:1180px){
   .hero{height:auto;background:linear-gradient(var(--sky) 0 60%,var(--soil) 60%)}
-  .scene{position:relative;height:auto;margin-top:6px}
+  .scene{position:relative;height:min(79vw,520px);margin-top:6px}
   .hero-in{height:auto;display:contents}
   .hero{display:flex;flex-direction:column}
+  .hero-text p{max-width:24em}
   .hero-text{position:static;order:0;width:auto;padding:28px 20px 0}
-  .hero h1{font-size:clamp(50px,15.5vw,88px)}
+  .hero h1{font-size:clamp(42px,14.5vw,88px)}
   .scene{order:1}
   .answer{position:static;order:2;width:auto;margin:-14px 14px 22px;z-index:2}
+}
+@media(max-width:900px){
   .sizes,.use .wrap,.prod,.below,.order{grid-template-columns:minmax(0,1fr)}
   .rooms{display:flex;overflow-x:auto;margin-inline:-20px;padding:4px 20px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
   .room{flex:0 0 190px;min-height:80px;scroll-snap-align:center}
@@ -359,15 +362,16 @@ const PLACES={
 const pill=(k,x,y,w)=>`<g class="pill" data-place="${k}" role="button" tabindex="0" aria-label="${PLACES[k].n}"><rect x="${x-w/2}" y="${y-20}" width="${w}" height="40" rx="20"/><text x="${x}" y="${y+6.5}">${PLACES[k].n}</text></g>`;
 const wig=(k,x,y)=>`<g class="smell" data-smell="${k}"><path d="M${x-16} ${y}q-9-11 0-22t0-22"/><path d="M${x} ${y-6}q-9-11 0-22t0-22"/><path d="M${x+16} ${y}q-9-11 0-22t0-22"/></g>`;
 const scene=()=>`<svg class="scene" id="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMid slice" aria-label="Casă în secțiune, cu țevile și fosa septică de sub pământ">
-  <rect x="-900" width="2700" height="420" fill="#d3e9f3"/>
+  <rect x="-4000" width="9000" height="420" fill="#d3e9f3"/>
   <g fill="#fff"><path class="cloud" d="M1086 150h118a27 27 0 0 0 0-54 23 23 0 0 0-16 6 37 37 0 0 0-70-5 28 28 0 0 0-32 53z"/><path class="cloud b" d="M1300 190h76a18 18 0 0 0 0-36 16 16 0 0 0-11 4 25 25 0 0 0-47-3 19 19 0 0 0-18 35z"/></g>
-  <path d="M-900 400C-500 330-100 400 220 352S760 300 1010 336s300-44 800-6V420H-900z" fill="#eda52f"/>
-  <path d="M-900 420C-300 350 200 412 520 378s620 6 1280-18V430H-900z" fill="#4f9a50"/>
-  <rect x="-900" y="398" width="2700" height="24" fill="#1b6a20"/>
-  <rect x="-900" y="418" width="2700" height="420" fill="#c9832c"/>
-  <path d="M-900 560C-300 520 260 590 700 556s700 34 1100-4V840H-900z" fill="#a9661f"/>
-  <path d="M-900 668C-200 640 300 694 800 660s700 20 1000 0V840H-900z" fill="#87501a"/>
+  <path d="M-4000 400H-900C-500 400-100 400 220 352S760 300 1010 336s300-44 800-6 500 60 900 60H5000V420H-4000z" fill="#eda52f"/>
+  <path d="M-4000 384H-900C-300 384 200 412 520 378s620 6 1280-18H5000V430H-4000z" fill="#4f9a50"/>
+  <rect x="-4000" y="398" width="9000" height="24" fill="#1b6a20"/>
+  <rect x="-4000" y="418" width="9000" height="420" fill="#c9832c"/>
+  <path d="M-4000 560H-900C-300 560 260 590 700 556s700 34 1100-4H5000V840H-4000z" fill="#a9661f"/>
+  <path d="M-4000 668H-900C-200 668 300 694 800 660s700 20 1000 0H5000V840H-4000z" fill="#87501a"/>
   <g fill="#e2a24d"><ellipse cx="560" cy="480" rx="15" ry="8"/><ellipse cx="1390" cy="470" rx="19" ry="10"/><ellipse cx="850" cy="530" rx="13" ry="7"/><ellipse cx="1180" cy="636" rx="17" ry="9"/><ellipse cx="660" cy="610" rx="18" ry="9"/></g>
+  <g transform="translate(-70 404) scale(0.8)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(-330 404) scale(1.1)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(-450 404) scale(0.75)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(-860 404) scale(1)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(-1300 404) scale(0.9)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(1620 404) scale(0.75)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(1800 404) scale(1.1)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(2100 404) scale(0.8)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g><g transform="translate(2500 404) scale(1)"><rect x="-7" y="-104" width="14" height="104" fill="#87501a"/><circle cy="-142" r="58" fill="#1b6a20"/><circle cx="31" cy="-106" r="36" fill="#2f7f34"/></g>
   <!-- pom -->
   <rect x="1382" y="300" width="14" height="104" fill="#87501a"/><g class="crown"><circle cx="1389" cy="262" r="58" fill="#1b6a20"/><circle cx="1420" cy="298" r="36" fill="#2f7f34"/></g>
   <!-- casa -->
@@ -450,7 +454,9 @@ const place=k=>{
   $$('.smell').forEach(e=>e.classList.toggle('off',w==='hazna'?e.dataset.smell==='hazna':e.dataset.smell!=='hazna'));
   $('#say').textContent=PLACES[k].t;
 };
-const fit=()=>{const s=$('#scene');if(!s)return;const m=innerWidth<=900;s.setAttribute('viewBox',m?'596 60 760 600':'0 0 1440 720')};
+const fit=()=>{const s=$('#scene');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  if(matchMedia('(max-width:1180px)').matches){const w=600*W/H;s.setAttribute('viewBox',`${976-w/2} 60 ${w} 600`)}
+  else{const k=H/720,left=$('.hero-in').getBoundingClientRect().left;s.setAttribute('viewBox',`${120-left/k} 0 ${W/k} 720`)}};
 addEventListener('resize',fit);
 
 /* ---------- raft de produse ---------- */
